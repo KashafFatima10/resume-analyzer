@@ -68,6 +68,10 @@ Open **http://127.0.0.1:8000** in your browser.
 
 ---
 
+## Live Demo
+https://resume-analyzer-63d57ce2.fastapicloud.dev/
+
+
 ## 🧠 How it works (RAG pipeline)
 
 ```
