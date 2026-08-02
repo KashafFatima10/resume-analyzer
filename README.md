@@ -1,6 +1,3 @@
----
-title: AI Resume Analyzer
----
 
 # 📄 AI Resume Analyzer & Career Assistant
 
