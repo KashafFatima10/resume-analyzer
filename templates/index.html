@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume Scanner — AI Career Assistant</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="grain"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◧</span>
+      <span class="brand-name">Resume Scanner</span>
+    </div>
+    <span class="topbar-tag">local ATS simulation</span>
+  </header>
+
+  <main class="stage">
+
+    <!-- ============ SCREEN 1: UPLOAD ============ -->
+    <section id="screen-upload" class="screen screen-upload active">
+      <div class="intro">
+        <p class="eyebrow">Upload once. Read everything.</p>
+        <h1>Your resume,<br>under an ATS microscope.</h1>
+        <p class="lede">Drop your PDF in the scanner. The assistant reads it the way a hiring
+          pipeline does — score, gaps, and the roadmap to close them.</p>
+      </div>
+
+      <label for="file-input" class="dropzone" id="dropzone">
+        <div class="scan-doc" id="scan-doc">
+          <div class="scan-doc-lines">
+            <span></span><span></span><span></span><span></span><span style="width:60%"></span>
+          </div>
+          <div class="scan-sweep" id="scan-sweep"></div>
+        </div>
+        <div class="dropzone-copy">
+          <strong id="dropzone-title">Choose a resume PDF</strong>
+          <span id="dropzone-sub">or drag it here — max one file</span>
+        </div>
+        <input type="file" id="file-input" accept="application/pdf" hidden>
+      </label>
+
+      <button class="btn btn-primary" id="upload-btn" disabled>Scan resume</button>
+      <p class="status-line" id="upload-status"></p>
+    </section>
+
+    <!-- ============ SCREEN 2: ANALYZING ============ -->
+    <section id="screen-loading" class="screen screen-loading">
+      <div class="scan-doc scan-doc-lg">
+        <div class="scan-doc-lines">
+          <span></span><span></span><span></span><span></span><span style="width:70%"></span>
+          <span></span><span style="width:40%"></span>
+        </div>
+        <div class="scan-sweep scan-sweep-active"></div>
+      </div>
+      <p class="loading-label" id="loading-label">Extracting text…</p>
+    </section>
+
+    <!-- ============ SCREEN 3: REPORT ============ -->
+    <section id="screen-report" class="screen screen-report">
+      <div class="report-head">
+        <div>
+          <p class="eyebrow">Detected role</p>
+          <h2 id="r-role">—</h2>
+        </div>
+        <div class="score-badge">
+          <span class="score-num" id="r-score">0</span>
+          <span class="score-den">/100</span>
+          <span class="score-label" id="r-ats">ATS status</span>
+        </div>
+      </div>
+
+      <div class="report-grid">
+
+        <div class="card card-skills">
+          <h3><span class="tag tag-good">present</span> Strong skills</h3>
+          <ul class="pill-list" id="r-strong"></ul>
+        </div>
+
+        <div class="card card-skills">
+          <h3><span class="tag tag-bad">missing</span> Skills to add</h3>
+          <ul class="pill-list pill-list-missing" id="r-missing"></ul>
+        </div>
+
+        <div class="card">
+          <h3>Strengths</h3>
+          <ul class="dot-list" id="r-strengths"></ul>
+        </div>
+
+        <div class="card">
+          <h3>Weaknesses</h3>
+          <ul class="dot-list" id="r-weaknesses"></ul>
+        </div>
+
+        <div class="card card-wide">
+          <h3>Suggestions</h3>
+          <ul class="dot-list dot-list-cols" id="r-suggestions"></ul>
+        </div>
+
+        <div class="card card-wide">
+          <h3>Likely interview questions</h3>
+          <ol class="numbered-list" id="r-questions"></ol>
+        </div>
+
+        <div class="card card-wide card-roadmap">
+          <h3>Career roadmap</h3>
+          <div class="roadmap-track" id="r-roadmap"></div>
+        </div>
+
+      </div>
+
+      <button class="btn btn-secondary" id="restart-btn">Scan another resume</button>
+    </section>
+
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
