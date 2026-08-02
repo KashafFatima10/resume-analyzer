@@ -21,52 +21,6 @@ by an AI "Resume Analyzer Agent" built with a real RAG pipeline.
 | Vector DB    | ChromaDB                            | Open source, local, persistent     |
 | LLM          | Groq (`llama-3.1-8b-instant`)       | Free tier at console.groq.com      |
 
----
-
-## 🚀 Setup (step by step)
-
-### 1. Get a free Groq API key
-Go to **https://console.groq.com/keys**, sign up (free), and create a key.
-
-### 2. Install dependencies
-
-```bash
-cd resume-analyzer
-python -m venv venv
-source venv/bin/activate          # Windows: venv\Scripts\activate
-pip install -r requirements.txt
-```
-
-> First run will also download the free embedding model (~80MB) automatically —
-> this needs internet once, then it works fully offline.
-
-### 3. Configure environment
-
-```bash
-cp .env.example .env
-```
-
-Open `.env` and paste your Groq key:
-
-```
-GROQ_API_KEY=gsk_xxxxxxxxxxxxxxxxxxxx
-```
-
-### 4. Run the app
-
-```bash
-uvicorn app:app --reload
-```
-
-Open **http://127.0.0.1:8000** in your browser.
-
-### 5. Use it
-1. Drop your resume PDF in the scanner box.
-2. Click **Scan resume**.
-3. Wait a few seconds — the report appears with score, skills, gaps,
-   interview questions, and a roadmap.
-
----
 
 ## Live Demo
 https://resume-analyzer-63d57ce2.fastapicloud.dev/
